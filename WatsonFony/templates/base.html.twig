@@ -1,24 +1,63 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Watson - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<header class="container">
+    <nav>
+        <ul>
+            <li><a href="{{ path('app_home') }}"><strong>Watson</strong></a></li>
+        </ul>
+        <ul>
+            {% if app.user and is_granted('ROLE_ADMIN') %}
+                <li><a href="{{ path('app_admin') }}">Administration</a></li>
+            {% endif %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+            {% if app.user and is_granted('IS_AUTHENTICATED_FULLY') %}
+                <li>
+                    <details class="dropdown">
+                        <summary>Welcome, {{ app.user.userIdentifier }}</summary>
+                        <ul>
+                            <li><a href="{{ path('app_logout') }}">Log out</a></li>
+                        </ul>
+                    </details>
+                </li>
+            {% else %}
+                <li>
+                    <details class="dropdown">
+                        <summary>Not connected</summary>
+                        <ul>
+                            <li><a href="{{ path('app_login') }}">Log in</a></li>
+                        </ul>
+                    </details>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<main class="container">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <article role="alert" class="{{ label }}">
+                {{ message }}
+            </article>
+        {% endfor %}
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+</main>
+
+<footer class="container">
+    <hr>
+    <p><small>Watson - Made with love by CvTIC and his students</small></p>
+</footer>
+
+{% block javascripts %}{% endblock %}
+</body>
 </html>

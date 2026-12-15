@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+    <div class="grid">
+        {% for link in links %}
+            <article>
+                <h2>
+                    <a href="{{ path('app_link_show', { 'id': link.id }) }}">{{ link.title }}</a>
+                </h2>
+                <p>{{ link.description }}</p>
+                <p>
+                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">Open &gt;</a>
+                    {% if link.user is defined and link.user %}
+                        <em>(by {{ link.user.username ?? link.user.userIdentifier }})</em>
+                    {% endif %}
+                </p>
+
+                {% if link.tags is defined and link.tags is not empty %}
+                    <p>
+                        {% for tag in link.tags %}
+                            <a href="{{ path('app_tag_show', { 'id': tag.id }) }}" title="Filtrer"><kbd>{{ tag.title ?? tag.name }}</kbd></a>
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </article>
+        {% else %}
+            <p>No links found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
