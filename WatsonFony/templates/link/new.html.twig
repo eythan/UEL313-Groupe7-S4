@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Link{% endblock %}
+
+{% block body %}
+    <h1>Create new Link</h1>
+
+    {{ include('link/_form.html.twig') }}
+
+    <a class="customSpace" role="button" href="{{ path('app_home') }}">Back to list</a>
+{% endblock %}

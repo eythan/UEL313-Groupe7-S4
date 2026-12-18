@@ -31,6 +31,10 @@ class Link
     #[ORM\ManyToMany(targetEntity: Tag::class, inversedBy: 'links')]
     private Collection $tags;
 
+    #[ORM\ManyToOne(inversedBy: 'links')]
+	#[ORM\JoinColumn(onDelete: 'CASCADE')]
+    private ?User $user = null;
+
     public function __construct()
     {
         $this->tags = new ArrayCollection();
@@ -97,6 +101,18 @@ class Link
     public function removeTag(Tag $tag): static
     {
         $this->tags->removeElement($tag);
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
 
         return $this;
     }

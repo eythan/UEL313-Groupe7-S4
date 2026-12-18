@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Tag{% endblock %}
+
+{% block body %}
+    <h1>Create new Tag</h1>
+
+    {{ include('tag/_form.html.twig') }}
+
+    <a class="customSpace" role="button" href="{{ path('app_tag_index') }}">Back to list</a>
+{% endblock %}

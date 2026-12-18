@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Link{% endblock %}
+
+{% block body %}
+    <h1>Edit Link</h1>
+    {{ include('link/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a class="customSpace" role="button" href="{{ path('app_home') }}">Back to list</a>
+
+    {{ include('link/_delete_form.html.twig') }}
+{% endblock %}

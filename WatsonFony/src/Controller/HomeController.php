@@ -17,27 +17,27 @@ final class HomeController extends AbstractController
         ]);
     }
 
-    #[Route('/link/{id}', name: 'app_link_show')]
-    public function showLink(int $id): Response
-    {
-        return new Response("A faire");
-    }
+    // #[Route('/link/{id}', name: 'app_link_show')]
+    // public function showLink(int $id): Response
+    // {
+        // return new Response("A faire");
+    // }
 
-    #[Route('/tag/{id}', name: 'app_tag_show')]
-    public function showTag(int $id): Response
-    {
-        return new Response("A faire");
-    }
+    // #[Route('/tag/{id}', name: 'app_tag_show')]
+    // public function showTag(int $id): Response
+    // {
+        // return new Response("A faire");
+    // }
 
-    #[Route('/login', name: 'app_login')]
-    public function login(): Response
-    {
-        return new Response("A faire");
-    }
+    // #[Route('/login', name: 'app_login')]
+    // public function login(): Response
+    // {
+        // return new Response("A faire");
+    // }
 
-    #[Route('/logout', name: 'app_logout')]
-    public function logout(): void
-    {
+    // #[Route('/logout', name: 'app_logout')]
+    // public function logout(): void
+    // {
         // Géré automatiquement par Symfony A faire !!!!!
-    }
+    // }
 }

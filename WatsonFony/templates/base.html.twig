@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Watson - {% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+	<link rel="stylesheet" href="{{ asset('css/custom.css') }}">
     {% block stylesheets %}{% endblock %}
 </head>
 <body>
@@ -14,11 +15,15 @@
             <li><a href="{{ path('app_home') }}"><strong>Watson</strong></a></li>
         </ul>
         <ul>
+			<li><a href="{{ path('app_home') }}">Links</a></li>
+			<li><a href="{{ path('app_tag_index') }}">Tags</a></li>
             {% if app.user and is_granted('ROLE_ADMIN') %}
-                <li><a href="{{ path('app_admin') }}">Administration</a></li>
+				<li><a href="{{ path('app_link_index') }}">Manage Links</a></li>
+                <li><a href="{{ path('app_user_index') }}">Users</a></li>
             {% endif %}
 
             {% if app.user and is_granted('IS_AUTHENTICATED_FULLY') %}
+				<li><a role="button" href="{{ path('app_link_new') }}">Add link</a></li>
                 <li>
                     <details class="dropdown">
                         <summary>Welcome, {{ app.user.userIdentifier }}</summary>
