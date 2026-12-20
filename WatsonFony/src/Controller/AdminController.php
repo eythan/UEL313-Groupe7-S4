@@ -11,6 +11,6 @@ final class AdminController extends AbstractController
     #[Route('/admin', name: 'app_admin')]
     public function index(): Response
     {
-        return new Response('A faire');
+        return $this->render('admin/index.html.twig');
     }
 }
